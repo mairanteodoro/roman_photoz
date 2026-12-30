@@ -17,6 +17,7 @@ dependencies = [
   "lephare >=1.0.0rc2",
   "numpy >=2.0",
   "pandas[excel]",
+  # Default path stays RAIL + LePhare (Option B / no pure-LePhare #79 fork).
   "pz-rail >=1.0.0",    # Pin to at least 1.0.0 for stable 'main_store' API
   "pz-rail-lephare",
   "requests",
@@ -26,6 +27,10 @@ license-files = ["LICENSE"]
 dynamic = ["version"]
 
 [project.optional-dependencies]
+# Second algorithm (BPZ) via RAIL. Install with: pip install "roman_photoz[bpz]"
+bpz = [
+  "pz-rail-bpz",
+]
 docs = [
   "matplotlib",
   "sphinx",
@@ -42,7 +47,7 @@ test = [
   "deepdiff>=8.6.0",   # needed by regression tests
 ]
 sdp = ["romancal[sdp]>=1.1.0"]
-dev = ["roman_photoz[docs,test]", "tox > 4", "pre-commit > 3"]
+dev = ["roman_photoz[docs,test,bpz]", "tox > 4", "pre-commit > 3"]
 
 [project.urls]
 tracker = "https://github.com/spacetelescope/roman_photoz/issues"

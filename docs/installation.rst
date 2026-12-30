@@ -131,6 +131,22 @@ the estimator, and verify that the required artifacts are present:
         --input-filename <path/to/your_catalog.parquet> \
         --output-filename ./OUTPUT/<path/to/your_catalog.parquet>
 
+   The default photo-z algorithm is LePhare (``--algorithm lephare``). To run
+   the optional BPZ backend instead, install the ``bpz`` extra and pass
+   ``--algorithm bpz``:
+
+   .. code-block:: bash
+
+      pip install "roman_photoz[bpz]"
+      roman-photoz \
+        --algorithm bpz \
+        --input-filename <path/to/your_catalog.parquet> \
+        --output-filename ./OUTPUT/<path/to/your_catalog.parquet>
+
+   BPZ stages Roman filter throughputs under a local BPZ data tree (override
+   with ``ROMAN_BPZ_DATA_PATH``) and reuses RAIL's BPZlite config surfaces for
+   priors, templates, and stage parameters.
+
    ``--input-filename`` should point to your own input catalog. If you
    don't have one, you can pass in the catalog created in step 2 instead:
    ``$LEPHAREWORK/roman_photoz_simulated_catalog.parquet``.

@@ -50,13 +50,13 @@ class TestRomanCatalogProcess:
         """
         rcp = RomanCatalogProcess(config_filename=default_roman_config)
         with patch(
-            "roman_photoz.roman_catalog_process.os.path.exists",
+            "roman_photoz.backends.lephare.os.path.exists",
             return_value=file_exists,
         ) as mock_path_exists:
             assert rcp.informer_model_exists is expected
             mock_path_exists.assert_called_with(rcp.informer_model_path)
 
-    @patch("roman_photoz.roman_catalog_process.LephareInformer")
+    @patch("roman_photoz.backends.lephare.LephareInformer")
     def test_create_informer_stage_uses_correct_model(self, mock_informer):
         """Test that create_informer_stage uses the correct model path"""
         # Setup the mock
@@ -105,6 +105,7 @@ class TestRomanCatalogProcess:
         mock_args.save_results = True
         mock_args.fit_colname = "segment_{}_flux"
         mock_args.fit_err_colname = "segment_{}_flux_err"
+        mock_args.algorithm = "lephare"
         mock_parse_args.return_value = mock_args
 
         # Setup mock rcp instance
@@ -118,6 +119,7 @@ class TestRomanCatalogProcess:
         mock_rcp_class.assert_called_once_with(
             config_filename=mock_args.config_filename,
             model_filename=mock_args.model_filename,
+            algorithm=mock_args.algorithm,
         )
 
         # Check that process was called with the correct arguments
@@ -428,7 +430,7 @@ class TestRomanCatalogProcess:
         assert portable["lephare_config"]["Z_STEP"] == "0.04,0.,4.0"
         assert portable["offsets"] == [0.0]
 
-    @patch("roman_photoz.roman_catalog_process.LephareEstimator")
+    @patch("roman_photoz.backends.lephare.LephareEstimator")
     def test_create_estimator_stage_uses_portable_model_and_local_run_dir(
         self, mock_estimator, tmp_path, monkeypatch
     ):
