@@ -296,8 +296,8 @@ class BpzBackend(PhotoZBackend):
 
         mag_limits = cfg.get("mag_limits") or {band: 28.0 for band in mag_cols}
         n_bands = len(mag_cols)
+        # Informer accepts zp_offsets; zp_errors is estimator-only.
         zp_offsets = list(cfg.get("zp_offsets") or [0.0] * n_bands)
-        zp_errors = list(cfg.get("zp_errors") or [0.1] * n_bands)
         self.inform_stage = BPZliteInformer.make_stage(
             name="inform_roman_bpz",
             model=self.informer_model_path,
