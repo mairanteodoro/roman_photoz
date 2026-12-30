@@ -18,7 +18,7 @@ dependencies = [
   "numpy >=2.0",
   "pandas[excel]",
   # Default path stays RAIL + LePhare (Option B / no pure-LePhare #79 fork).
-  "pz-rail >=1.0.0",    # Pin to at least 1.0.0 for stable 'main_store' API
+  "pz-rail >=1.0.0",  # Pin to at least 1.0.0 for stable 'main_store' API
   "pz-rail-lephare",
   "requests",
   "roman_datamodels",
@@ -28,9 +28,7 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 # Second algorithm (BPZ) via RAIL. Install with: pip install "roman_photoz[bpz]"
-bpz = [
-  "pz-rail-bpz",
-]
+bpz = ["pz-rail-bpz"]
 docs = [
   "matplotlib",
   "sphinx",
